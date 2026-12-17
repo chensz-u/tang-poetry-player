@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f1">
+  <title>唐诗三百首 · 听诗</title>
+  <link rel="icon" href="assets/seal.svg">
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="assets/player.css">
+  <script defer src="assets/anthology.js"></script>
+  <script defer src="assets/player.js"></script>
+</head>
+<body>
+  <a href="#verse" class="skip">跳到诗文</a>
+  <header>
+    <div class="brand"><img src="assets/seal.svg" width="34" height="38" alt=""><h1>唐诗三百首</h1></div>
+    <span class="byline">孙洙 选编</span>
+    <nav aria-label="诵本与阅读工具">
+      <button id="edition" aria-haspopup="dialog"><i data-i="book"></i><span id="seatName">第 01 席</span><i data-i="down"></i></button>
+      <button id="save" aria-label="下载与版本说明" title="下载与版本说明" aria-haspopup="dialog"><i data-i="download"></i><span>下载</span></button>
+      <button id="focus" aria-pressed="false" aria-label="专注阅读" title="专注阅读"><i data-i="expand"></i><span>专注</span></button>
+      <button id="openList" aria-expanded="false" aria-controls="library" aria-label="打开诗目"><i data-i="list"></i><span>诗目</span></button>
+    </nav>
+  </header>
+  <main>
+    <article id="reading" aria-labelledby="poemTitle">
+      <img class="scene" src="assets/river.png" width="1536" height="1024" alt="" fetchpriority="high">
+      <div class="scroll" id="verse" tabindex="0" aria-label="诗文，点选诗句从该句开始播放">
+        <div class="page">
+          <h2 id="poemTitle"></h2>
+          <div class="poet"><span id="author"></span></div>
+          <div id="lines"></div>
+        </div>
+      </div>
+      <button id="follow" hidden><i data-i="audio"></i>回到当前句</button>
+      <div id="notice" role="status" aria-live="polite"></div>
+    </article>
+    <div id="scrim" hidden></div>
+    <aside id="library" aria-label="诗目">
+      <div class="tabs">
+        <button id="all" aria-pressed="true">诗目 <span id="total"></span></button>
+        <button id="likes" aria-pressed="false"><i data-i="heart"></i>收藏 <span id="likeCount"></span></button>
+        <button id="closeList" aria-label="关闭诗目"><i data-i="close"></i></button>
+      </div>
+      <label class="search">
+        <i data-i="search"></i>
+        <input type="search" id="query" name="query" placeholder="搜诗名、诗人或诗句…" aria-label="搜索诗名、诗人或诗句" spellcheck="false" autocomplete="off">
+      </label>
+      <div id="tracks"></div>
+      <p id="empty" hidden></p>
+    </aside>
+  </main>
+  <footer aria-label="播放控制">
+    <div class="now">
+      <div class="mini" aria-hidden="true"></div>
+      <div class="details"><strong id="nowTitle"></strong><span id="nowAuthor"></span></div>
+      <button id="like" title="收藏这首诗" aria-label="收藏这首诗" aria-pressed="false"><i data-i="heart"></i></button>
+    </div>
+    <div class="transport">
+      <div class="buttons">
+        <button id="mode" aria-label="顺序播放" title="顺序播放"><i data-i="order"></i></button>
+        <button id="prev" title="上一首" aria-label="上一首"><i data-i="prev"></i></button>
+        <button id="play" aria-label="播放" title="播放"><i data-i="play"></i></button>
+        <button id="next" title="下一首" aria-label="下一首"><i data-i="next"></i></button>
+        <button id="speed" aria-label="切换播放速度" title="切换播放速度">1×</button>
+      </div>
+      <div class="timeline">
+        <time id="time">00:00</time>
+        <input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="朗读进度">
+        <time id="duration">00:00</time>
+      </div>
+    </div>
+    <div class="options">
+      <label class="voice"><i data-i="audio"></i>
+        <select id="voice" aria-label="朗读音色" title="切换朗读音色">
+          <option value="0">清柔女声</option><option value="1">沉稳男声</option>
+        </select>
+        <i data-i="down"></i>
+      </label>
+      <div class="volume"><button id="mute" title="静音" aria-label="静音"><i data-i="volume"></i></button>
+      <input id="vol" type="range" min="0" max="1" value="0.85" step="0.01" aria-label="音量"></div>
+    </div>
+  </footer>
+  <audio id="sound" preload="metadata" aria-label="唐诗合成朗读，正文见诗文区"></audio>
+  <dialog id="editions" aria-labelledby="editionsTitle">
+    <h2 id="editionsTitle">切换诵本</h2><button class="close" aria-label="关闭"><i data-i="close"></i></button>
+    <p>每席收录 320 首，起篇与次序各异。第 55 席为原书顺序。</p>
+    <div id="seats"></div>
+  </dialog>
+  <dialog id="downloads" aria-labelledby="downloadTitle">
+    <h2 id="downloadTitle">下载</h2><button class="close" aria-label="关闭"><i data-i="close"></i></button>
+    <div class="links">
+      <a id="mp3" download></a><a id="textFile" download></a><a id="m3u" download></a>
+    </div>
+    <p>歌单使用相对路径，请将它放在「诵本」目录，保留旁边的「诗音」目录。</p>
+    <p>孙洙选编 · <a href="https://www.gutenberg.org/ebooks/52323" target="_blank" rel="noopener">底本</a>　普通话合成朗读 · <a href="https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh" target="_blank" rel="noopener">Kokoro</a></p>
+  </dialog>
+</body></html>
